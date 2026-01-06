@@ -1,5 +1,6 @@
 import pandas as pd
 import matplotlib.pyplot as plt
+import matplotlib.dates as mdates
 import psycopg2
 import os
 from dotenv import load_dotenv
@@ -43,19 +44,45 @@ def generate_graph():
         # Tratamento de Tipos, só por precaução
         df['data_coleta'] = pd.to_datetime(df['data_coleta'])
     
-        # Criando o gráfico
-        plt.figure(figsize=(10, 6)) # Define o tamanho da imagem (10x6 polegadas)
-    
-        # Plotagem: Eixo X = Data, Eixo Y = Preco
-        # marker='o' coloca uma bolinha em cada ponto de dados
-        plt.plot(df['data_coleta'], df['preco'], marker='o', linestyle='-', color='#2c3e50')
-    
+        # Criando o gráfico    
         # Formatação
-        plt.title('Variação de Preço: A Light in the Attic', fontsize=14)
-        plt.xlabel('Data da Coleta')
-        plt.ylabel('Preço (£)')
-        plt.grid(True, alpha=0.3)
-        plt.xticks(rotation=45)
+        plt.style.use('dark_background')
+        
+        # Cores
+        background_color = '#1e1e2e'
+        line_color = '#00f2ff'
+        fill_color = '#00f2ff'
+        mean_color = '#ff0055' 
+        
+        fig, ax = plt.subplots(figsize=(12, 6))
+        fig.patch.set_facecolor(background_color)
+        ax.set_facecolor(background_color)
+        
+        # Plotagem: Eixo X = Data, Eixo Y = Preco
+        ax.plot(df['data_coleta'], df['preco'], color=line_color, linewidth=2, label='Preço (£)')
+        ax.fill_between(df['data_coleta'], df['preco'], color=fill_color, alpha=0.1)
+        
+        # Títulos e Labels
+        ax.set_title('Variação de Preço: A Light in the Attic', fontsize=16, fontweight='bold', pad=20)
+        ax.set_xlabel('Período', fontsize=12)
+        ax.set_ylabel('Preço (£)', fontsize=12)
+        ax.xaxis.set_major_formatter(mdates.DateFormatter('%d/%m'))
+        plt.xticks(rotation=0)
+        
+        # Linha de média
+        mean = df['preco'].mean()
+        ax.axhline(mean, color=mean_color, linestyle='--', linewidth=1.5, label=f'Média (£{mean:.2f})')
+        
+        ax.grid(True, color='#444444', linestyle=':', alpha=0.5)
+        
+        # Remove as bordas feias do gráfico (spines)
+        ax.spines['top'].set_visible(False)
+        ax.spines['right'].set_visible(False)
+        ax.spines['bottom'].set_color('#ffffff')
+        ax.spines['left'].set_color('#ffffff')
+        
+        ax.legend(facecolor=background_color, edgecolor='none')
+        
         plt.tight_layout()
     
         # Exibir
