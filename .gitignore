@@ -1,0 +1,31 @@
+# Ambiente Virtual Python
+.venv/
+venv/
+env/
+
+# Cache Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+
+# Variáveis de Ambiente
+.env
+
+# Sistema Operacional
+.DS_Store
+Thumbs.db
+
+# Logs
+logs/*.log
+logs/*.txt
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Pasta de estudos/testes
+estudos/
